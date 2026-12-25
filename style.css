@@ -3,7 +3,6 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Trebuchet MS",system-ui,sans-serif}
 nav,header,section,footer{max-width:760px;margin:auto;padding:20px}
 nav a{margin-right:18px;color:var(--blue)}
-header{border-left:12px solid var(--red)}
 h1{font-size:clamp(2.5rem,10vw,5rem);line-height:1;margin:0}
 h2{border-bottom:4px solid var(--blue)}
 .box{background:var(--card);padding:4px 20px;margin:12px 0}
