@@ -18,4 +18,4 @@ details div{position:absolute;top:100%;left:0;background:var(--card);border:1px 
 details div a{display:block;padding:6px 0}
 details:last-of-type div{left:auto;right:0}
 .cta{border:2px solid var(--red);padding:4px 12px}
-.brand img{width:auto;height:32px;aspect-ratio:auto;display:block}
+.brand img{width:auto;height:64px;aspect-ratio:auto;display:block}
