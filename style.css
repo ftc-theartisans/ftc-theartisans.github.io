@@ -20,3 +20,4 @@ details:last-of-type div{left:auto;right:0}
 .cta{border:2px solid var(--red);padding:4px 12px}
 .brand img{width:auto;height:64px;aspect-ratio:auto;display:block}
 .sig path{animation-timing-function:ease-in-out!important}
+.tab{width:auto;height:32px;aspect-ratio:auto;vertical-align:middle}
