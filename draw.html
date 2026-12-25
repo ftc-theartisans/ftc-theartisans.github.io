@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature maker</title>
+<style>
+body{font:18px system-ui,sans-serif;max-width:640px;margin:auto;padding:16px;background:#fff;color:#14233b}
+#pad{width:100%;border:2px dashed #888;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;padding:8px 16px;margin:4px}
+textarea{width:100%;height:120px}
+</style>
+</head>
+<body>
+<p>Write your team name in the box, then press Preview.</p>
+<svg id="pad" viewBox="0 0 600 250"></svg>
+<button id="undo">Undo</button><button id="clear">Clear</button><button id="play">Preview</button><button id="copy">Copy code</button>
+<div id="show"></div>
+<textarea id="out" readonly></textarea>
+<script>
+const pad=document.getElementById('pad'),out=document.getElementById('out'),show=document.getElementById('show');
+let strokes=[],cur=null;
+const d=s=>'M'+s.join(' L');
+const pt=e=>{const r=pad.getBoundingClientRect();return [Math.round((e.clientX-r.left)*600/r.width),Math.round((e.clientY-r.top)*250/r.height)]};
+const draw=()=>pad.innerHTML=strokes.map(s=>`<path d="${d(s)}" fill="none" stroke="#14233b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);const p=pt(e);cur=[p,[p[0]+1,p[1]]];strokes.push(cur);draw()};
+pad.onpointermove=e=>{if(cur){cur.push(pt(e));draw()}};
+pad.onpointerup=pad.onpointercancel=()=>cur=null;
+function build(){
+  let t=0;
+  const paths=strokes.map(s=>{
+    let len=0;
+    for(let i=1;i<s.length;i++)len+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]);
+    const time=Math.max(.15,len/500);
+    const p=`<path pathLength="1" d="${d(s)}" style="animation:write ${time.toFixed(2)}s linear ${t.toFixed(2)}s both"/>`;
+    t+=time+.1;
+    return p;
+  }).join('');
+  return `<svg class="sig" viewBox="0 0 600 250" role="img" aria-label="The Artisans" style="width:100%" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><style>.sig path{stroke-dasharray:1 2}@keyframes write{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}</style>${paths}</svg>`;
+}
+document.getElementById('undo').onclick=()=>{strokes.pop();draw()};
+document.getElementById('clear').onclick=()=>{strokes=[];draw();show.innerHTML=out.value=''};
+document.getElementById('play').onclick=()=>{out.value=build();show.innerHTML=out.value};
+document.getElementById('copy').onclick=()=>{out.value=build();out.select();navigator.clipboard.writeText(out.value)};
+</script>
+</body>
+</html>
