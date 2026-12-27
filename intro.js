@@ -3,6 +3,8 @@
   if (!s) return;
   const b = s.getBBox();
   s.setAttribute('viewBox', `${b.x-5} ${b.y-5} ${b.width+10} ${b.height+10}`);
+    if (sessionStorage.getItem('introSeen')) return;
+  sessionStorage.setItem('introSeen', '1');
   scrollTo(0, 0);
   const root = document.documentElement;
   root.style.overflow = 'hidden';
