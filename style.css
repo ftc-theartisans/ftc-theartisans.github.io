@@ -28,3 +28,8 @@ body,h1,h2,h3{font-family:'Newsreader',serif}
 .bar summary img{height:clamp(18px,4vw,56px)!important;max-width:100%;object-fit:contain!important}
 .brand img{height:clamp(28px,6vw,72px)}
 .bar{position:sticky;top:0;z-index:10}
+.bar details{position:static}
+.bar details div{left:0!important;right:0!important;border-width:1px 0}
+.bar details[open] div{display:flex;justify-content:center;gap:24px;padding:20px}
+.bar details div a{text-align:center}
+.bar details div img{display:block;width:clamp(100px,18vw,220px);height:auto}
