@@ -26,7 +26,7 @@ details:last-of-type div{left:auto;right:0}
 .bar a{margin:0;white-space:nowrap}
 body,h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300}
 .bar summary img{height:clamp(18px,4vw,56px)!important;max-width:100%;object-fit:contain!important}
-.brand img{height:clamp(28px,6vw,72px)}
+.brand img{height:clamp(36px,8vw,96px)}
 .bar{position:sticky;top:0;z-index:10}
 .bar details{position:static}
 .bar details div{left:0!important;right:0!important;border-width:1px 0}
