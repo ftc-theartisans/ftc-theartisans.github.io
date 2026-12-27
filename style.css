@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&display=swap');
 :root{--bg:#fff;--ink:#000;--blue:#000;--red:#000;--card:#fff;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Trebuchet MS",system-ui,sans-serif}
@@ -49,3 +49,5 @@ body.intro :is(.bar,header p,section,footer){opacity:0;pointer-events:none}
 h1,h2,h3{font-weight:400}
 h2{font-size:5rem}
 body{font-family:'Newsreader',serif}
+.bar .tablink{flex:1;text-align:center}
+.bar .tablink img{width:auto;height:clamp(18px,4vw,56px);aspect-ratio:auto;vertical-align:middle}
