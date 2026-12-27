@@ -42,3 +42,6 @@ header p{flex:1;min-width:220px}
 .bar,header p,section,footer{transition:opacity 1s}
 body.intro{overflow:hidden}
 body.intro :is(.bar,header p,section,footer){opacity:0;pointer-events:none}
+.bar{z-index:50!important}
+.bar details div{opacity:0;transform:translateY(-12px);transition:opacity .3s,transform .3s}
+.bar details.show div{opacity:1;transform:none}

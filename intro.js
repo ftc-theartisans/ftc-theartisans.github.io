@@ -23,5 +23,6 @@
     cover.style.transition = 'opacity 1.8s ease';
     cover.style.opacity = 0;
     setTimeout(() => { cover.remove(); root.style.overflow = ''; }, 1800);
+    s.style.zIndex = ''; s.style.position = '';
   }, 600));
 })();

@@ -1,14 +1,29 @@
 document.querySelectorAll('.bar details').forEach(d => {
-  let timer;
+  const summary = d.querySelector('summary');
+  let timer, pointer;
   d.querySelectorAll('div a').forEach(a =>
     a.insertAdjacentHTML('afterbegin', '<img src="blank.svg" alt="">'));
-  d.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') { clearTimeout(timer); d.open = true; }
+  const show = () => {
+    clearTimeout(timer);
+    d.open = true;
+    d.offsetHeight;
+    d.classList.add('show');
+  };
+  const hide = (delay = 0) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      d.classList.remove('show');
+      timer = setTimeout(() => d.open = false, 300);
+    }, delay);
+  };
+  summary.addEventListener('pointerdown', e => pointer = e.pointerType);
+  summary.addEventListener('click', e => {
+    e.preventDefault();
+    if (pointer !== 'mouse' && d.classList.contains('show')) hide();
+    else show();
+    pointer = '';
   });
-  d.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse') timer = setTimeout(() => d.open = false, 250);
-  });
-  d.querySelector('summary').addEventListener('click', e => {
-    if (e.pointerType === 'mouse') { e.preventDefault(); d.open = true; }
-  });
+  d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  d.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(200); });
+  document.addEventListener('pointerdown', e => { if (d.open && !d.contains(e.target)) hide(); });
 });
