@@ -54,3 +54,5 @@ body{font-family:'Newsreader',serif}
 .bar::after{content:"";position:absolute;top:100%;left:0;right:0;height:28px;background:linear-gradient(var(--card),transparent);pointer-events:none}
 .bar details div{z-index:2}
 h2{border-bottom-color:#EFBF04}
+section > img{display:block;width:100vw;max-width:none;margin-left:calc(50% - 50vw);aspect-ratio:21/9;object-fit:cover}
+body{overflow-x:hidden}
