@@ -51,3 +51,6 @@ h2{font-size:5rem}
 body{font-family:'Newsreader',serif}
 .bar .tablink{flex:1;text-align:center}
 .bar .tablink img{width:auto;height:clamp(18px,4vw,56px);aspect-ratio:auto;vertical-align:middle}
+.bar::after{content:"";position:absolute;top:100%;left:0;right:0;height:28px;background:linear-gradient(var(--card),transparent);pointer-events:none}
+.bar details div{z-index:2}
+h2{border-bottom-color:#EFBF04}
