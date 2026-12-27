@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&display=swap');
 :root{--bg:#fff;--ink:#000;--blue:#000;--red:#000;--card:#fff;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Trebuchet MS",system-ui,sans-serif}
 nav,header,section,footer{max-width:760px;margin:auto;padding:20px}
@@ -24,7 +24,7 @@ details:last-of-type div{left:auto;right:0}
 .bar summary img{width:auto!important;height:32px!important;aspect-ratio:auto!important}
 .bar{max-width:none;flex-wrap:nowrap;justify-content:space-between;gap:10px}
 .bar a{margin:0;white-space:nowrap}
-body,h1,h2,h3{font-family:'Newsreader',serif}
+body,h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300}
 .bar summary img{height:clamp(18px,4vw,56px)!important;max-width:100%;object-fit:contain!important}
 .brand img{height:clamp(28px,6vw,72px)}
 .bar{position:sticky;top:0;z-index:10}
