@@ -43,7 +43,7 @@ function build(){
     t+=time+.1;
     return p;
   }).join('');
-  return `<svg class="sig" viewBox="0 0 600 250" role="img" aria-label="The Artisans" style="width:100%" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><style>.sig path{stroke-dasharray:1 2}@keyframes write{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}</style>${paths}</svg>`;
+  return `<script src="signature.js"></script>`;
 }
 document.getElementById('undo').onclick=()=>{strokes.pop();draw()};
 document.getElementById('clear').onclick=()=>{strokes=[];draw();show.innerHTML=out.value=''};
