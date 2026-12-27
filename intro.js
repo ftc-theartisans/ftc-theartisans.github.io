@@ -14,10 +14,14 @@
   s.style.position = 'relative';
   s.style.zIndex = 101;
   s.style.transform = `translate(${innerWidth/2-r.left-r.width/2}px,${innerHeight/2-r.top-r.height/2}px) scale(${k})`;
-  Promise.all(s.getAnimations({subtree:true}).map(a => a.finished)).finally(() => {
-    s.style.transition = 'transform 1.2s ease-in-out';
+  const anims = s.getAnimations({subtree:true});
+  anims.forEach(a => a.pause());
+  setTimeout(() => anims.forEach(a => a.play()), 700);
+  Promise.all(anims.map(a => a.finished)).finally(() => setTimeout(() => {
+    s.style.transition = 'transform 1.8s cubic-bezier(.65,0,.35,1)';
     s.style.transform = 'none';
+    cover.style.transition = 'opacity 1.8s ease';
     cover.style.opacity = 0;
-    setTimeout(() => { cover.remove(); root.style.overflow = ''; }, 1200);
-  });
+    setTimeout(() => { cover.remove(); root.style.overflow = ''; }, 1800);
+  }, 600));
 })();
