@@ -33,3 +33,6 @@ body,h1,h2,h3{font-family:'Newsreader',serif}
 .bar details[open] div{display:flex;justify-content:center;gap:24px;padding:20px}
 .bar details div a{text-align:center}
 .bar details div img{display:block;width:clamp(100px,18vw,220px);height:auto}
+.bar{max-width:none!important;margin:0!important;width:100%;box-sizing:border-box}
+.bar details{position:static!important}
+.bar details div{left:0!important;right:0!important;width:100%;box-sizing:border-box}
