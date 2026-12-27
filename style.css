@@ -27,3 +27,4 @@ details:last-of-type div{left:auto;right:0}
 body,h1,h2,h3{font-family:'Newsreader',serif}
 .bar summary img{height:clamp(18px,4vw,56px)!important;max-width:100%;object-fit:contain!important}
 .brand img{height:clamp(28px,6vw,72px)}
+.bar{position:sticky;top:0;z-index:10}
