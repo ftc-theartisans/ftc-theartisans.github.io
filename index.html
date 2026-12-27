@@ -6,28 +6,11 @@
 <title>The Artisans</title>
 <link rel="stylesheet" href="style.css">
 <script src="menu.js" defer></script></head>
-<script>document.querySelectorAll('.sig').forEach(s=>{const b=s.getBBox();s.setAttribute('viewBox',[b.x-3,b.y-3,b.width+6,b.height+6].join(' '));s.style.maxWidth=b.width+6+'px'})</script>
-<script>
-(()=>{
-  const s=document.querySelector('header .sig');
-  if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const b=document.body;
-  scrollTo(0,0);
-  b.classList.add('intro');
-  const r=s.getBoundingClientRect();
-  const k=Math.min(innerWidth*.9/r.width,innerHeight*.8/r.height);
-  s.style.transform=`translate(${innerWidth/2-r.left-r.width/2}px,${innerHeight/2-r.top-r.height/2}px) scale(${k})`;
-  Promise.all([...s.querySelectorAll('path')].flatMap(p=>p.getAnimations()).map(a=>a.finished)).finally(()=>{
-    s.style.transition='transform 1.2s ease-in-out';
-    s.style.transform='none';
-    setTimeout(()=>b.classList.remove('intro'),1200);
-  });
-})();
-</script>
 <body>
 <script>document.querySelectorAll('.sig path').forEach(p=>p.getAnimations().forEach(a=>a.playbackRate=200))</script>
 <nav class="bar"><a class="brand" href="index.html"><img src="logo.png" alt="The Artisans"></a><details name="menu"><summary><img class="tab" src="About.png" alt="About"></summary><div><a href="index.html#who">Who We Are</a><a href="about.html#team">Meet the Team</a></div></details><details name="menu"><summary><img class="tab" src="Robot.png" alt="Robot"></summary><div><a href="robot.html#build">Build</a><a href="robot.html#code">Code</a></div></details><details name="menu"><summary><img class="tab" src="Newsletter.png" alt="Newsletter"></summary><div><a href="newsletter.html#signup">Sign Up</a></div></details><details name="menu"><summary><img class="tab" src="Sponsors.png" alt="Sponsors"></summary><div><a href="index.html#thanks">Thank You Sponsors</a><a href="sponsors.html#join">Become a Sponsor</a></div></details><details name="menu"><summary><img class="tab" src="Contact.png" alt="Contact"></summary><div><a href="contact.html#email">Email Us</a></div></details><a class="cta" href="sponsors.html#join">Sponsor us</a></nav>
 <header><script src="signature.js"></script><p>A robotics team led by students of Antelope High School</p></header>
+<script src="intro.js"></script>
 <section id="who"><h2>Who We Are</h2>
 <p>We are The Artisans, a robotics team made up of students from Antelope High School.</p>
 <img src="blank.svg" alt="Who We Are photo"></section>
