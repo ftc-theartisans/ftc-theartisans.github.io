@@ -40,3 +40,7 @@ header p{flex:1;min-width:220px}
 .bar details.show div{opacity:1;transform:none}
 .bar details div a{display:block;padding:6px 0}
 .bar details div img{display:block;width:clamp(100px,18vw,220px);height:auto}
+
+/* Name and team number */
+.names{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+header .names svg:nth-of-type(2){width:clamp(130px,22vw,300px)!important}
