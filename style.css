@@ -36,3 +36,9 @@ body,h1,h2,h3{font-family:'Newsreader',serif}
 .bar{max-width:none!important;margin:0!important;width:100%;box-sizing:border-box}
 .bar details{position:static!important}
 .bar details div{left:0!important;right:0!important;width:100%;box-sizing:border-box}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:24px;max-width:none}
+header .sig{width:clamp(260px,45vw,600px)!important;max-width:100%!important}
+header p{flex:1;min-width:220px}
+.bar,header p,section,footer{transition:opacity 1s}
+body.intro{overflow:hidden}
+body.intro :is(.bar,header p,section,footer){opacity:0;pointer-events:none}
